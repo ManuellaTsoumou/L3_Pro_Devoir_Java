@@ -28,15 +28,15 @@ public class Vehicule {
         if (minutes <= MINUTES_GRATUITES) {
             return 0;
         }
-        int heures = minutes / 60;              // toute heure commencée est due
+        int heures = (minutes + 59) / 60;              // toute heure commencée est due
         double prix;
-        if (heures > 3) {
-            prix = heures * tarifHoraire() * 0.9;       // réduction de 10 %
-        } else if (heures > HEURES_FORFAIT) {
-            prix = HEURES_FORFAIT * tarifHoraire();      // forfait journée
-        } else {
-            prix = heures * tarifHoraire();
-        }
+     if (heures > HEURES_FORFAIT) {
+    prix = HEURES_FORFAIT * tarifHoraire();      // forfait journée
+} else if (heures > 3) {
+    prix = heures * tarifHoraire() * 0.9;        // réduction de 10 %
+} else {
+    prix = heures * tarifHoraire();
+}
         return prix;
     }
 

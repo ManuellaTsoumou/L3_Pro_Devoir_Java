@@ -29,7 +29,7 @@ public class Main {
         afficherBilan(parking);
 
         System.out.println("\n=== Affluence ===");
-        for (int i = 1; i < 6; i++) {
+        for (int i = 1; i <= 6; i++) {
             parking.entrer(new Voiture("GG-00" + i));
         }
         afficherBilan(parking);
@@ -38,7 +38,7 @@ public class Main {
                 parking.getRecette());
     }
 
-    void afficherBilan(Parking parking) {
+    static void afficherBilan(Parking parking) {
         int taux = parking.tauxOccupation();
         System.out.println("Places libres : " + parking.placesLibres() + "/"
                 + parking.getCapacite());
@@ -51,7 +51,7 @@ public class Main {
             return "complet";
         } else if (taux >= 60) {
             return "chargé";
-        } else if (taux < 60) {
+        } else {
             return "fluide";
         }
     }

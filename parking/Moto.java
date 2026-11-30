@@ -10,12 +10,13 @@ public class Moto extends Vehicule {
         return "Moto";
     }
 
-    public double tarifHorraire() {
+    @Override 
+    public double tarifHoraire() {
         return 1.20;
     }
 
     @Override
     public String toString() {
-        return "Moto " + immatriculation + " (deux-roues)";
+        return "Moto " + getImmatriculation() + " (deux-roues)";
     }
 }

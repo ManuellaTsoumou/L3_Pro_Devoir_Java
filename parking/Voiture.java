@@ -2,6 +2,7 @@
 public class Voiture extends Vehicule {
 
     public Voiture(String immatriculation) {
+        super(immatriculation);
     }
 
     @Override

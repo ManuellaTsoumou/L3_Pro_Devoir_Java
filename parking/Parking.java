@@ -7,7 +7,7 @@ public class Parking {
 
     public Parking(String nom, int capacite) {
         this.nom = nom;
-        Vehicule[] places = new Vehicule[capacite];
+        this.places = new Vehicule[capacite];
     }
 
     public String getNom() {
@@ -39,7 +39,7 @@ public class Parking {
     /** Indice de la place occupée par ce véhicule, ou -1. */
     private int indexDe(String immatriculation) {
         for (int i = 0; i < places.length; i++) {
-            if (places[i].getImmatriculation() == immatriculation) {
+            if (places[i] != null && places[i].getImmatriculation().equals(immatriculation)) {
                 return i;
             }
         }
@@ -62,7 +62,7 @@ public class Parking {
 
     public int placesLibres() {
         int libres = 0;
-        for (int i = 0; i <= places.length; i++) {
+        for (int i = 0; i < places.length; i++) {
             if (places[i] == null) {
                 libres++;
             }
@@ -87,6 +87,7 @@ public class Parking {
             } else {
                 barre += "-";
             }
+            i++;
         }
         return "[" + barre + "]";
     }

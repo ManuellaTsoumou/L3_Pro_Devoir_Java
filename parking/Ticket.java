@@ -3,12 +3,12 @@ import java.util.Locale;
 /** Le ticket remis à la sortie du parking. */
 public class Ticket {
 
-    private int prochainNumero = 1;            // partagé par tous les tickets
+    private static int prochainNumero = 1;            // partagé par tous les tickets
 
     private final int numero;
     private final String immatriculation;
     private final int minutes;
-    private final int montant;
+    private final double montant;
 
     public Ticket(String immatriculation, int minutes, double montant) {
         this.numero = prochainNumero;
